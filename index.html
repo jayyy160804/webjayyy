@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fajar Sidik Purnama | Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+
+
+
+
+.section-icon{
+  width:80px;
+  height:80px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  font-size:38px;
+  background:rgba(59,130,246,.15);
+  box-shadow:0 0 25px rgba(59,130,246,.4);
+  margin-bottom:20px;
+}
+
+.section-title{
+  color:white;
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.line{
+  width:120px;
+  height:4px;
+  margin:auto;
+  border-radius:999px;
+  background:linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6
+  );
+  margin-bottom:25px;
+}
+
+.desc{
+  max-width:700px;
+  margin:auto;
+  color:#d1d5db;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.mission-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+}
+
+.mission-box{
+  background:rgba(255,255,255,.05);
+  padding:20px;
+  border-radius:15px;
+  transition:.3s;
+}
+
+.mission-box:hover{
+  transform:translateY(-5px);
+  background:rgba(59,130,246,.15);
+}
+
+
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+}
+
+.surprise-box{
+  text-align:center;
+  animation:zoomIn .6s ease;
+}
+
+.surprise-box img{
+  width:450px;
+  max-width:90vw;
+  border-radius:20px;
+  box-shadow:0 0 30px #3b82f6;
+}
+
+.surprise-box h2{
+  color:white;
+  margin-top:15px;
+  font-size:38px;
+}
+
+.surprise-box p{
+  color:#ddd;
+  font-size:22px;
+}
+
+
+
+@keyframes zoomIn{
+  from{
+    transform:scale(.2);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+
+
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.8);
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+}
+
+.popup img{
+  max-width:80%;
+  max-height:80%;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,255,255,.3);
+}
+
+
+footer{
+text-align:center;
+padding:30px;
+background:#111827;
+}
+
+/* TEMPEL DI SINI */
+
+.float{
+    position:fixed;
+    left:0;
+    top:100vh;
+    width:50px;
+    height:50px;
+    pointer-events:none;
+    z-index:9999;
+    opacity:.9;
+}
+
+@keyframes floatMove{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+    
+*{margin:0;padding:0;box-sizing:border-box}
+
+
+
+body{
+font-family:Arial,sans-serif;
+background:#0b1120;
+color:#fff;
+overflow-x:hidden;
+}
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+background:linear-gradient(135deg,#0b1120,#111827,#2563eb);
+}
+h1{font-size:3rem}
+.hero p{max-width:700px;margin-top:15px}
+.btns{display:flex;gap:15px;flex-wrap:wrap;margin-top:25px}
+.btn{
+padding:12px 20px;
+border-radius:12px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+.btn:hover{transform:translateY(-4px)}
+section{padding:70px 20px;max-width:1200px;margin:auto}
+.card{
+  background:rgba(17,24,39,.85);
+
+  padding:40px;
+
+  border-radius:25px;
+
+  margin-bottom:25px;
+
+  text-align:center;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  0 0 20px rgba(59,130,246,.15);
+
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+
+  box-shadow:
+  0 0 30px rgba(59,130,246,.35);
+}
+
+.gallery{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+.gallery img{
+width:300px;
+height:400px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+}
+.gallery img:hover{
+transform:scale(1.05);
+}
+.socials{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+.socials a{
+font-size:2rem;
+color:white;
+}
+.smile{
+background:#2563eb;
+padding:20px;
+text-align:center;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+margin-top:20px;
+}
+.ripple{
+position:absolute;
+border-radius:50%;
+background:rgba(96,165,250,.5);
+transform:translate(-50%,-50%);
+animation:rip 1s linear forwards;
+pointer-events:none;
+}
+@keyframes rip{
+from{width:10px;height:10px;opacity:1}
+to{width:300px;height:300px;opacity:0}
+}
+.emoji{
+position:fixed;
+font-size:40px;
+animation:up 1.5s forwards;
+pointer-events:none;
+}
+@keyframes up{
+to{transform:translateY(-120px);opacity:0}
+}
+footer{
+text-align:center;
+padding:30px;
+background:#111827;
+}
+
+.float{
+position:fixed;
+font-size:28px;
+animation:float 6s ease-in-out infinite;
+opacity:.7;
+z-index:999;
+pointer-events:none;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-25px);
+}
+}
+
+#loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #050816;
+    z-index: 99999;
+}
+
+.loader-content{
+    text-align:center;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.loader-content h1{
+  color:white;
+  margin-bottom:20px;
+}
+
+.loader-content p{
+  color:#94a3b8;
+  margin-top:15px;
+}
+
+.loading-bar{
+  width:300px;
+  height:10px;
+
+  background:#1e293b;
+
+  border-radius:999px;
+
+  overflow:hidden;
+}
+
+.loading-fill{
+  height:100%;
+  width:0%;
+
+  background:linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6
+  );
+
+  animation:load 2s forwards;
+}
+
+@keyframes load{
+  from{
+    width:0%;
+  }
+
+  to{
+    width:100%;
+  }
+}
+
+</style>
+</head>
+<body>
+    <div id="loader">
+  <div class="loader-content">
+    <h1>⚡ Initializing Portfolio ⚡
+</h1>
+
+    <div class="loading-bar">
+      <div class="loading-fill"></div>
+    </div>
+
+    <p>Welcome to my website
+        Preparing projects and experiences...
+    </p>
+  </div>
+</div>
+
+<body>
+
+
+
+<div class="hero">
+<h1>Fajar Sidik Purnama</h1>
+<p>Membangun Website Modern
+untuk Bisnis yang Ingin Bertumbuh
+
+Saya membantu UMKM, coffee shop, dan personal brand
+memiliki website profesional yang cepat, modern,
+dan menghasilkan kepercayaan pelanggan.</p>
+
+<div class="btns">
+<a class="btn" href="https://wa.me/6283115097641" target="_blank">WhatsApp</a>
+<a class="btn" href="https://youtu.be/OqBuXQLR4Y8?si=325VflGeVf1Opi4Q" target="_blank">🎵 Lagu Favorit</a>
+</div>
+
+<div class="socials">
+<a href="https://instagram.com/fjrsiddiqprnma" target="_blank"><i class="fab fa-instagram"></i></a>
+<a href="https://www.tiktok.com/@fjrsddqprnma" target="_blank"><i class="fab fa-tiktok"></i></a>
+<a href="https://facebook.com/Fajarsddqpurnama" target="_blank"><i class="fab fa-facebook"></i></a>
+</div>
+</div>
+
+<section>
+<h2>📸 Galeri Saya</h2><br>
+<div class="gallery">
+<img src="images/fajar1.jpg">
+<img src="images/fajar2.jpg">
+<img src="images/fajar3.jpg">
+</div>
+</section>
+
+<section class="card">
+<h2>👋 Tentang Saya</h2><br>
+<p>Halo, Saya Fajar atau bisa dipanggil Jayyy. Saya sedang belajar menjadi web developer/aplikasi dan memiliki minat besar dalam teknologi, desain digital, dan pengembangan website modern.</p>
+</section>
+
+<section class="card">
+<h2>🚀 Visi</h2><br>
+<p>Menjadi web developer yang mampu memberikan solusi digital berkualitas bagi bisnis lokal maupun personal branding.</p>
+</section>
+
+<section class="card">
+
+<div class="section-icon">🎯</div>
+
+<h2 class="section-title">Misi</h2>
+
+<div class="line"></div>
+
+<p class="desc">
+Misi saya adalah terus berkembang sebagai web developer dan memberikan hasil terbaik untuk setiap proyek yang saya kerjakan.
+</p>
+
+<div class="mission-grid">
+
+<div class="mission-box">
+💻<br><br>
+Membuat website modern dan profesional
+</div>
+
+<div class="mission-box">
+🏪<br><br>
+Membantu UMKM memiliki kehadiran digital
+</div>
+
+<div class="mission-box">
+📚<br><br>
+Terus belajar teknologi terbaru
+</div>
+
+<div class="mission-box">
+⭐<br><br>
+Mengutamakan kualitas dan pengalaman pengguna
+</div>
+
+<div class="mission-box">
+🤝<br><br>
+Membangun hubungan baik dengan klien
+</div>
+
+</div>
+
+</section>
+
+<section class="card">
+<h2>💻 Apa yang Saya Kerjakan</h2><br>
+<p>Website Bisnis, Landing Page, Portfolio Website, dan Website Responsif.</p>
+</section>
+
+<section class="card">
+<h2>🌱 Filosofi Hidup</h2><br>
+<p>Saya percaya kesuksesan tidak datang secara instan. Setiap langkah kecil yang dilakukan secara konsisten akan membawa hasil besar di masa depan.</p>
+</section>
+
+<section class="card">
+<h2>⭐ Tujuan Saya</h2><br>
+<ul>
+<li>Menjadi web developer profesional.</li>
+<li>Membantu ratusan bisnis lokal memiliki website.</li>
+<li>Membangun agency digital.</li>
+<li>Menciptakan karya yang bermanfaat.</li>
+</ul>
+
+<div class="smile" id="smile">
+  Click aku disini maka kamu akan tersenyum 😁
+</div>
+
+<div id="popup" class="popup">
+
+  <div class="surprise-box">
+
+    <img src="surprise/surprise.jpg" alt="Surprise">
+
+    <h2>🎉 Surprise 😁</h2>
+
+    <p>JANGAN LUPA SENYUM HARI INII! ☀️</p>
+
+  </div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Fajar Sidik Purnama
+</footer>
+
+<script>
+document.addEventListener('click',e=>{
+const r=document.createElement('div');
+r.className='ripple';
+r.style.left=e.pageX+'px';
+r.style.top=e.pageY+'px';
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),1000);
+});
+
+document.getElementById('smile').addEventListener('click',e=>{
+
+const popup=document.getElementById('popup');
+popup.style.display='flex';
+
+for(let i=0;i<50;i++){
+
+  const conf=document.createElement('div');
+
+  conf.innerHTML='🎉';
+
+  conf.style.position='fixed';
+  conf.style.left=Math.random()*window.innerWidth+'px';
+  conf.style.top='-50px';
+  conf.style.fontSize='30px';
+  conf.style.zIndex='999999';
+
+  document.body.appendChild(conf);
+
+  const speed=Math.random()*5+3;
+
+  let pos=-50;
+
+  const fall=setInterval(()=>{
+
+    pos+=speed;
+
+    conf.style.top=pos+'px';
+
+    if(pos>window.innerHeight){
+
+      clearInterval(fall);
+
+      conf.remove();
+
+    }
+
+  },20);
+
+}
+
+const emojis=[
+'😁',
+'😂',
+'🥳',
+'🎉',
+'✨',
+'❤️',
+'😍',
+'🔥'
+];
+
+for(let i=0;i<20;i++){
+  const em=document.createElement('div');
+  em.className='emoji';
+  em.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  em.style.left=Math.random()*window.innerWidth+'px';
+  em.style.top=Math.random()*window.innerHeight+'px';
+  document.body.appendChild(em);
+  setTimeout(()=>em.remove(),1500);
+}
+
+});
+
+document.getElementById('popup').addEventListener('click',()=>{
+  document.getElementById('popup').style.display='none';
+});
+
+
+</script>
+
+<script>
+const emojis = [
+"emoji/heart.png",
+"emoji/fire.png",
+"emoji/lightning.png",
+"emoji/angel.png",
+"emoji/laugh.png",
+"emoji/smile.png",
+"emoji/catlaugh.png",
+"emoji/shocked.png",
+"emoji/nerd.png"
+];
+
+function createFloatingEmoji(){
+
+const img=document.createElement("img");
+
+img.src=emojis[Math.floor(Math.random()*emojis.length)];
+
+img.classList.add("float");
+
+img.style.left = Math.random()*100 + "vw";
+
+img.animate(
+[
+  { transform: "translateY(0px)" },
+  { transform: "translateY(-120vh)" }
+],
+{
+  duration: 8000 + Math.random()*10000,
+  iterations: 1
+});
+
+const size = 30 + Math.random()*40;
+
+img.style.width = size + "px";
+img.style.height = size + "px";
+
+
+document.body.appendChild(img);
+
+setTimeout(()=>{
+img.remove();
+},18000);
+
+}
+
+setInterval(createFloatingEmoji,1000);
+
+
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+  }, 2000);
+});
+
+
+
+</script>
+</body>
+</html>
